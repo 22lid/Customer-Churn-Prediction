@@ -655,7 +655,7 @@ elif menu == "Batch CSV":
                 show_cols = [c for c in ["No", "Peluang_Churn_%", "Tingkat_Risiko", "Tenure", "Complain",
                     "DaySinceLastOrder", "SatisfactionScore", "Saran_Tindak_Lanjut"] if c in priority.columns]
                 st.dataframe(priority[show_cols], use_container_width=True, hide_index=True)
-            with st.expander("Kamus Variabel Batch CSV"):
+            with st.expander("Definisi Variabel Batch CSV"):
                 st.dataframe(pd.DataFrame(GLOSSARY, columns=["Variabel", "Arti"]), use_container_width=True, hide_index=True)
         except Exception as exc:
             st.error(f"File belum bisa diproses: {exc}")
@@ -713,7 +713,7 @@ elif menu == "Summary Model":
         - **Random state:** 42
         """)
 
-    with st.expander("📖 Kamus Variabel"):
+    with st.expander("📖 Definisi Variabel"):
         st.dataframe(pd.DataFrame(GLOSSARY, columns=["Variabel", "Arti"]), use_container_width=True, hide_index=True)
 
     st.markdown("#### Hasil Evaluasi pada Test Set")
